@@ -69,16 +69,18 @@ function researchCard(d,where){
   const top=el('div','deal-top'),title=el('div'),label=el('span','tag '+r.tier);
   title.append(el('h3','',d.name),el('p','',[d.source,d.type,d.seller,d.grade].filter(Boolean).join(' · ')));
   const tierText={mega:'MEGA',good:'GOOD',near:'NEAR MISS',above:'ABOVE TARGET',unverified:'UNVERIFIED'};
-  label.textContent=d.status==='pass'?'PASS':r.offer!==null?'OFFER · '+tierText[r.tier]:tierText[r.tier]+' · EST.';
+  label.textContent=d.status==='pass'?'PASS':r.verified?tierText[r.tier]+' · CHECKED':r.offer!==null?'OFFER · '+tierText[r.tier]:tierText[r.tier]+' · EST.';
   top.append(title,label);c.append(top);
-  c.append(el('p','research-notice',d.status==='pass'?'Not recommended at asking price.':d.status==='recheck'?'Earlier research — recheck before offering.':'Negotiation opportunity — offer not accepted.'));
+  c.append(el('p','research-notice',r.verified?'Evidence checked on '+d.checkedOn+' · verify availability before buying.':d.status==='pass'?'Not recommended at asking price.':d.status==='recheck'?'Earlier research — recheck before offering.':'Negotiation opportunity — offer not accepted.'));
   const stats=el('div','stats'),plus=r.postage===null?' + del.':'';
-  stats.append(stat('Original asking',fmt(r.asking)),stat(r.allFive?'Est. 5-sale value':'Provisional value',fmt(r.market)),
-    stat(r.offer===null?'Est. cost incl. fees':'Suggested item offer',r.offer===null?fmt(r.total)+plus:fmt(r.offer)),
+  stats.append(stat('Original asking',fmt(r.asking)),stat(r.verified?'5-sale market value':r.allFive?'Est. 5-sale value':'Provisional value',fmt(r.market)),
+    stat(r.verified?'All-in cost':r.offer===null?'Est. cost incl. fees':'Suggested item offer',r.offer===null?fmt(r.total)+plus:fmt(r.offer)),
     stat('Max all-in (75%)',fmt(r.maxGood)));
   c.append(stats);
-  const summary=el('p','research-cost', (r.offer===null?'Estimated cost':'Estimated at offer')+': '+fmt(r.total)+plus+' · '+(r.postage===null?'≥':'')+pct(r.percentage)+' of market');
+  const summary=el('p','research-cost', (r.verified?'Checked checkout':r.offer===null?'Estimated cost':'Estimated at offer')+': '+fmt(r.total)+plus+' · '+(r.postage===null?'≥':'')+pct(r.percentage)+' of market');
   c.append(summary);
+  if(r.verified)c.append(el('p','',`Price ${fmt(r.price)} + delivery ${fmt(r.postage)} + fees ${fmt(r.fee)}. Max mega ${fmt(r.maxMega)} · Max near miss ${fmt(r.maxNear)}.`));
+  if(r.verified&&r.tier==='near')c.append(el('p','',`Negotiate at least ${fmt(r.total-r.maxGood)} off the all-in cost. Recheck fees after any offer.`));
   if(r.offer!==null)c.append(el('p','', 'At original asking: '+fmt(r.askTotal)+plus+' · '+(r.postage===null?'≥':'')+pct(r.askPercentage)+' of market.'));
   if(Number.isFinite(r.gross))c.append(el('p','', 'Potential gross margin '+(r.postage===null?'up to ':'')+fmt(r.gross)+' before resale costs.'));
   const meter=el('div','meter'),bar=el('i');bar.style.width=Math.min(100,Math.max(0,r.percentage))+'%';bar.style.background=r.tier==='mega'?'#ffad5d':r.tier==='good'?'#72e2bc':r.tier==='near'?'#f6ce65':'#9fb2c6';meter.setAttribute('aria-label','Estimated cost is '+pct(r.percentage)+' of market');meter.append(bar);c.append(meter);
@@ -86,14 +88,14 @@ function researchCard(d,where){
   const items=el('div','research-items');
   d.items.forEach(item=>{
     const row=el('div','research-item'),name=el('strong','',item.name+' · '+(item.grade||'Grade unverified')),m=RE.itemMarket(item);
-    row.append(name,el('p','',fmt(item.asking)+' asking · '+fmt(m.pence/100)+' estimated value'+(item.language?' · '+item.language:'')));
+    row.append(name,el('p','',fmt(item.asking)+' asking · '+fmt(m.pence/100)+(r.verified?' five-sale value':' estimated value')+(item.language?' · '+item.language:'')));
     const actions=el('div','actions'),open=link('Open listing ↗',item.url,'small-btn');
     if(open)actions.append(open);else if(item.search)actions.append(link('Search Vinted ↗','https://www.vinted.co.uk/catalog?search_text='+encodeURIComponent(item.search),'small-btn'));
     const sold=link('eBay sold search ↗','https://www.ebay.co.uk/sch/i.html?_nkw='+encodeURIComponent(item.name+' '+(item.grade||''))+'&LH_Sold=1&LH_Complete=1&_sop=13','small-btn');
     if(sold)actions.append(sold);row.append(actions);
     const evidence=el('details'),sum=el('summary','',Array.isArray(item.sales)&&item.sales.length?'Sold-price evidence ('+item.sales.length+')':'Evidence needs checking');evidence.append(sum);
     if(Array.isArray(item.sales)&&item.sales.length){const ol=el('ol');item.sales.forEach(s=>{
-      const gbp=RE.salePence(s),li=el('li','',(s.currency==='USD'?'~':'')+fmt(gbp===null?NaN:gbp/100)+(s.currency==='USD'?' (US$'+s.amount.toFixed(2)+')':'')+(s.soldAt?' · '+new Date(s.soldAt+'T12:00:00Z').toLocaleDateString('en-GB'):'')+' ');
+      const gbp=RE.salePence(s),li=el('li','',(s.currency==='USD'?'~':'')+fmt(gbp===null?NaN:gbp/100)+(s.currency==='USD'?' (US$'+s.amount.toFixed(2)+')':'')+(s.soldAt?' · '+new Date(s.soldAt.length===10?s.soldAt+'T12:00:00Z':s.soldAt).toLocaleDateString('en-GB'):'')+' ');
       const a=link('eBay item ↗',s.url);if(a)li.append(a);ol.append(li);
     });evidence.append(ol)}
     if(item.evidence)evidence.append(el('p','',item.evidence));
@@ -101,7 +103,7 @@ function researchCard(d,where){
     row.append(evidence);items.append(row);
   });
   c.append(items);
-  c.append(el('p','research-foot','Research checked '+(d.checkedOn||'unknown date')+'. Buyer fee estimated at 5% + £0.70; delivery and sale prices may vary. Verify actual checkout, card and sold evidence; not a live alert.'));
+  c.append(el('p','research-foot',r.verified?'Checked snapshot, not a live price. Public listing and sold evidence were attested by the researcher; recheck actual checkout and authenticity.':'Research checked '+(d.checkedOn||'unknown date')+'. Buyer fee estimated at 5% + £0.70; delivery and sale prices may vary. Verify actual checkout, card and sold evidence; not a live alert.'));
   const actions=el('div','actions'),sellerLink=link('Seller wardrobe ↗',d.sellerUrl,'small-btn');if(sellerLink)actions.append(sellerLink);
   if(where==='saved'){
     c.append(el('p','','Decision: '+({watch:'Watching',buy:'Buy',pass:'Pass'}[d.decision]||'Watching')));
@@ -114,13 +116,12 @@ function researchCard(d,where){
 }
 function renderResearch(){
   const root=$('research-list');if(!root)return;root.replaceChildren();
-  const order={candidate:0,recheck:1,pass:2};
-  const rows=researchRows.filter(d=>researchKind==='All'||researchKind==='Bundles'&&d.type==='Bundle'||researchKind==='Slabs'&&d.type==='Slab'||researchKind==='Near misses'&&d.result.askTier==='near'||researchKind==='Recheck'&&d.status==='recheck').sort((a,b)=>(order[a.status]??3)-(order[b.status]??3)||Number(b.type==='Bundle')-Number(a.type==='Bundle')||Number(b.grade.includes('ACE 10'))-Number(a.grade.includes('ACE 10'))||a.result.percentage-b.result.percentage);
+  const rows=researchRows.filter(d=>researchKind==='All'||researchKind==='Bundles'&&d.type==='Bundle'||researchKind==='Slabs'&&d.type==='Slab'||researchKind==='Near misses'&&(d.result.askTier==='near'||d.result.tier==='near')||researchKind==='Verified'&&d.result.verified||researchKind==='Recheck'&&!d.result.verified).sort(RE.compare);
   if(!rows.length){root.append(empty('No matching research deals','Refresh to load the latest public research.'));return}
   const visible=researchExpanded?rows:rows.slice(0,5);visible.forEach(d=>root.append(researchCard(d,'research')));
   if(rows.length>5)root.append(btn(researchExpanded?'Show fewer':'Show all '+rows.length+' research entries',()=>{researchExpanded=!researchExpanded;renderResearch()},'secondary'));
 }
-function acceptResearch(doc){researchRows=RE.normalize(doc);researchDoc=doc;researchStatus.textContent=researchRows.length+' research entries · updated '+(doc.updatedOn||'unknown date')+' · independent of live scanner';renderResearch()}
+function acceptResearch(doc){researchRows=RE.normalize(doc);researchDoc=doc;let changed=false;saved=saved.map(s=>{const next=researchRows.find(d=>d.id===s.id);if(!next)return s;const updated={...next,decision:s.decision};if(JSON.stringify(updated)!==JSON.stringify(s))changed=true;return updated});if(changed){persist();renderSaved()}researchStatus.textContent=researchRows.filter(d=>d.result.verified).length+' checked · '+researchRows.length+' total · updated '+(doc.updatedOn||'unknown date')+' · independent of live scanner';renderResearch()}
 async function refreshResearch(){
   $('research-refresh').disabled=true;
   try{const response=await fetch('./research-feed.json',{cache:'no-store'});if(!response.ok)throw Error('Feed unavailable');const doc=await response.json();acceptResearch(doc);try{localStorage.setItem('pdh-research-v1',JSON.stringify(doc))}catch{}}
