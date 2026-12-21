@@ -1,0 +1,898 @@
+{
+  "schema": 1,
+  "updatedOn": "2026-12-21",
+  "deals": [
+    {
+      "id": "bundle-brianx97-drampa-arceus",
+      "name": "Drampa + Arceus V",
+      "source": "Vinted",
+      "type": "Bundle",
+      "items": [
+        {
+          "name": "Drampa 184/162 · Temporal Forces",
+          "grade": "PSA 9",
+          "language": "English",
+          "asking": 22.99,
+          "url": "https://www.vinted.co.uk/items/11290346362",
+          "sales": [
+            {
+              "amount": 50,
+              "currency": "USD",
+              "gbpRate": 0.7828,
+              "soldAt": "2026-12-08",
+              "url": "https://www.ebay.co.uk/itm/237230321638"
+            },
+            {
+              "amount": 45,
+              "currency": "USD",
+              "gbpRate": 0.7828,
+              "soldAt": "2026-12-08",
+              "url": "https://www.ebay.co.uk/itm/227621126285"
+            },
+            {
+              "amount": 44,
+              "currency": "USD",
+              "gbpRate": 0.7828,
+              "soldAt": "2026-11-30",
+              "url": "https://www.ebay.co.uk/itm/117483489911"
+            },
+            {
+              "amount": 32.4,
+              "currency": "USD",
+              "gbpRate": 0.7828,
+              "soldAt": "2026-11-20",
+              "url": "https://www.ebay.co.uk/itm/377654801475"
+            },
+            {
+              "amount": 41.99,
+              "currency": "USD",
+              "gbpRate": 0.7828,
+              "soldAt": "2026-11-16",
+              "url": "https://www.ebay.co.uk/itm/900072382004"
+            }
+          ],
+          "sourceUrl": "https://www.psacard.com/cert/160723493",
+          "evidence": "PSA reported eBay sales, USD converted at £0.7828 per $1. Best-offer amounts and shipping not independently verified."
+        },
+        {
+          "name": "Arceus V SWSH204 · Black Star Promo",
+          "grade": "ACE 9",
+          "language": "English",
+          "asking": 26.99,
+          "url": "https://www.vinted.co.uk/items/11290364616",
+          "sales": [
+            {
+              "amount": 25.04,
+              "currency": "GBP",
+              "soldAt": "2026-12-08",
+              "url": "https://www.ebay.co.uk/itm/336927675429"
+            },
+            {
+              "amount": 37.1,
+              "currency": "GBP",
+              "soldAt": "2026-12-08",
+              "url": "https://www.ebay.co.uk/itm/840028022524"
+            },
+            {
+              "amount": 40,
+              "currency": "GBP"
+            },
+            {
+              "amount": 38.66,
+              "currency": "GBP"
+            },
+            {
+              "amount": 42.3,
+              "currency": "GBP"
+            }
+          ],
+          "sourceUrl": "https://ace-grading-sales-tracker.com/sold/840028022524/arceus-v-204-ace-grade-9",
+          "evidence": "Five previously recorded UK eBay tracker prices; individual dates and links are incomplete."
+        }
+      ],
+      "checkedOn": "2026-12-21",
+      "seller": "brianx97",
+      "sellerUrl": "https://www.vinted.co.uk/member/119276514",
+      "offer": 38,
+      "postage": null,
+      "status": "recheck",
+      "notes": "Earlier bundle opportunity. Public asking prices only; confirm availability and checkout costs. Drampa guide updated from £36.32 using reported PSA sales."
+    },
+    {
+      "id": "bundle-dmachin1991-exegg-morpeko",
+      "name": "Alolan Exeggutor + Morpeko",
+      "source": "Vinted",
+      "type": "Bundle",
+      "items": [
+        {
+          "name": "Alolan Exeggutor 129/128 · 30th Celebration",
+          "grade": "ACE 10",
+          "language": "English",
+          "asking": 20,
+          "url": "https://www.vinted.co.uk/items/11240550212",
+          "sales": [
+            {
+              "amount": 16.54,
+              "currency": "GBP",
+              "soldAt": "2026-12-07",
+              "url": "https://www.ebay.co.uk/itm/820417981125"
+            },
+            {
+              "amount": 27.99,
+              "currency": "GBP",
+              "soldAt": "2026-12-07",
+              "url": "https://www.ebay.co.uk/itm/168900855773"
+            },
+            {
+              "amount": 23.82,
+              "currency": "GBP",
+              "soldAt": "2026-12-07"
+            },
+            {
+              "amount": 24.69,
+              "currency": "GBP",
+              "soldAt": "2026-12-05",
+              "url": "https://www.ebay.co.uk/itm/237214302529"
+            },
+            {
+              "amount": 16.5,
+              "currency": "GBP",
+              "soldAt": "2026-11-30"
+            }
+          ],
+          "sourceUrl": "https://ace-grading-sales-tracker.com/cards/907737/alolan-exeggutor-129",
+          "evidence": "Five newest matched UK sales listed by tracker; slab photo and original sold pages not independently checked."
+        },
+        {
+          "name": "Morpeko 135/128 · 30th Celebration",
+          "grade": "ACE 10",
+          "language": "English",
+          "asking": 30,
+          "url": "https://www.vinted.co.uk/items/11240651837",
+          "sales": [
+            {
+              "amount": 29.99,
+              "currency": "GBP",
+              "soldAt": "2026-12-06",
+              "url": "https://www.ebay.co.uk/itm/820378188348"
+            },
+            {
+              "amount": 29.99,
+              "currency": "GBP",
+              "soldAt": "2026-12-05",
+              "url": "https://www.ebay.co.uk/itm/168900852797"
+            },
+            {
+              "amount": 25,
+              "currency": "GBP",
+              "soldAt": "2026-12-05",
+              "url": "https://www.ebay.co.uk/itm/900129870568"
+            },
+            {
+              "amount": 28,
+              "currency": "GBP",
+              "soldAt": "2026-12-05",
+              "url": "https://www.ebay.co.uk/itm/900143332448"
+            },
+            {
+              "amount": 29.99,
+              "currency": "GBP",
+              "soldAt": "2026-11-29",
+              "url": "https://www.ebay.co.uk/itm/287767151738"
+            }
+          ],
+          "sourceUrl": "https://ace-grading-sales-tracker.com/sold/820378188348/morpeko-135-ace-grade-10",
+          "evidence": "Five recorded matched UK ACE 10 sales, one advertised perfect subgrades. Tracker evidence; original items and shipping not independently checked."
+        }
+      ],
+      "checkedOn": "2026-12-21",
+      "seller": "dmachin1991",
+      "sellerUrl": "https://www.vinted.co.uk/member/243371796",
+      "offer": 32,
+      "postage": 2.49,
+      "status": "candidate",
+      "notes": "Offer is a target, not an accepted price. Estimated combined postage starts at £2.49; check final cost."
+    },
+    {
+      "id": "bundle-jackjack9595-pikachu-samurott",
+      "name": "Pikachu on the Ball + Samurott",
+      "source": "Vinted",
+      "type": "Bundle",
+      "items": [
+        {
+          "name": "Pikachu on the Ball 001/005 · Futsal",
+          "grade": "PSA 9",
+          "language": "English",
+          "asking": 90,
+          "url": "https://www.vinted.co.uk/items/11285429809",
+          "sales": [
+            {
+              "amount": 127.71,
+              "currency": "USD",
+              "gbpRate": 0.7828,
+              "soldAt": "2026-12-17"
+            },
+            {
+              "amount": 164.76,
+              "currency": "USD",
+              "gbpRate": 0.7828,
+              "soldAt": "2026-12-17"
+            },
+            {
+              "amount": 86.85,
+              "currency": "USD",
+              "gbpRate": 0.7828,
+              "soldAt": "2026-12-16"
+            },
+            {
+              "amount": 76.63,
+              "currency": "USD",
+              "gbpRate": 0.7828,
+              "soldAt": "2026-12-16"
+            },
+            {
+              "amount": 80.46,
+              "currency": "USD",
+              "gbpRate": 0.7828,
+              "soldAt": "2026-12-16"
+            }
+          ],
+          "sourceUrl": "https://www.pricecharting.com/game/pokemon-promo/pikachu-on-the-ball-1?q=pikachu+on+the+ball+001",
+          "evidence": "Newer PriceCharting eBay records lowered the earlier guide. Five titled PSA 9 sales converted to GBP; originals and distinct item IDs not independently checked."
+        },
+        {
+          "name": "Hisuian Samurott VSTAR GG52/GG70 · Crown Zenith",
+          "grade": "PSA 10",
+          "language": "English",
+          "asking": 70,
+          "url": "https://www.vinted.co.uk/items/11285445967",
+          "sales": [
+            {
+              "amount": 99.99,
+              "currency": "USD",
+              "gbpRate": 0.7828
+            },
+            {
+              "amount": 101.99,
+              "currency": "USD",
+              "gbpRate": 0.7828
+            },
+            {
+              "amount": 58.83,
+              "currency": "USD",
+              "gbpRate": 0.7828
+            },
+            {
+              "amount": 88.62,
+              "currency": "USD",
+              "gbpRate": 0.7828
+            },
+            {
+              "amount": 84.05,
+              "currency": "USD",
+              "gbpRate": 0.7828
+            }
+          ],
+          "sourceUrl": "https://www.pricecharting.com/game/pokemon-crown-zenith/hisuian-samurott-vstar-gg52",
+          "evidence": "Earlier five PSA 10 tracker records converted to GBP. Exact dates/IDs were not retained; recheck latest sales."
+        }
+      ],
+      "checkedOn": "2026-12-21",
+      "seller": "jackjack9595",
+      "sellerUrl": "https://www.vinted.co.uk/member/76244421",
+      "offer": 100,
+      "postage": null,
+      "status": "candidate",
+      "notes": "Updated conservative target after newer Pikachu sales lowered its guide. £110 is now above the 75% target before delivery. Confirm both listings are available."
+    },
+    {
+      "id": "bundle-dmachin1991-exegg-morpeko-celebi",
+      "name": "Exeggutor + Morpeko + Celebi",
+      "source": "Vinted",
+      "type": "Bundle",
+      "items": [
+        {
+          "name": "Alolan Exeggutor 129/128 · 30th Celebration",
+          "grade": "ACE 10",
+          "language": "English",
+          "asking": 20,
+          "url": "https://www.vinted.co.uk/items/11240550212",
+          "sales": [
+            {
+              "amount": 16.54,
+              "currency": "GBP",
+              "soldAt": "2026-12-07",
+              "url": "https://www.ebay.co.uk/itm/820417981125"
+            },
+            {
+              "amount": 27.99,
+              "currency": "GBP",
+              "soldAt": "2026-12-07",
+              "url": "https://www.ebay.co.uk/itm/168900855773"
+            },
+            {
+              "amount": 23.82,
+              "currency": "GBP",
+              "soldAt": "2026-12-07"
+            },
+            {
+              "amount": 24.69,
+              "currency": "GBP",
+              "soldAt": "2026-12-05",
+              "url": "https://www.ebay.co.uk/itm/237214302529"
+            },
+            {
+              "amount": 16.5,
+              "currency": "GBP",
+              "soldAt": "2026-11-30"
+            }
+          ],
+          "sourceUrl": "https://ace-grading-sales-tracker.com/cards/907737/alolan-exeggutor-129",
+          "evidence": "Five newest matched UK sales listed by tracker; slab photo and original sold pages not independently checked."
+        },
+        {
+          "name": "Morpeko 135/128 · 30th Celebration",
+          "grade": "ACE 10",
+          "language": "English",
+          "asking": 30,
+          "url": "https://www.vinted.co.uk/items/11240651837",
+          "sales": [
+            {
+              "amount": 29.99,
+              "currency": "GBP",
+              "soldAt": "2026-12-06",
+              "url": "https://www.ebay.co.uk/itm/820378188348"
+            },
+            {
+              "amount": 29.99,
+              "currency": "GBP",
+              "soldAt": "2026-12-05",
+              "url": "https://www.ebay.co.uk/itm/168900852797"
+            },
+            {
+              "amount": 25,
+              "currency": "GBP",
+              "soldAt": "2026-12-05",
+              "url": "https://www.ebay.co.uk/itm/900129870568"
+            },
+            {
+              "amount": 28,
+              "currency": "GBP",
+              "soldAt": "2026-12-05",
+              "url": "https://www.ebay.co.uk/itm/900143332448"
+            },
+            {
+              "amount": 29.99,
+              "currency": "GBP",
+              "soldAt": "2026-11-29",
+              "url": "https://www.ebay.co.uk/itm/287767151738"
+            }
+          ],
+          "sourceUrl": "https://ace-grading-sales-tracker.com/sold/820378188348/morpeko-135-ace-grade-10",
+          "evidence": "Five recorded matched UK ACE 10 sales, one advertised perfect subgrades. Tracker evidence; original items and shipping not independently checked."
+        },
+        {
+          "name": "Shining Celebi 106/105 · 30th Celebration Classic Collection",
+          "grade": "ACE 10",
+          "language": "English",
+          "asking": 60,
+          "url": "https://www.vinted.co.uk/items/11240685838",
+          "sales": [
+            {
+              "amount": 54.41,
+              "currency": "USD",
+              "gbpRate": 0.7828,
+              "soldAt": "2026-12-15"
+            },
+            {
+              "amount": 43.91,
+              "currency": "USD",
+              "gbpRate": 0.7828,
+              "soldAt": "2026-12-14"
+            },
+            {
+              "amount": 40.4,
+              "currency": "GBP",
+              "soldAt": "2026-12-07",
+              "url": "https://www.ebay.co.uk/itm/820417439121"
+            },
+            {
+              "amount": 39.9,
+              "currency": "GBP",
+              "soldAt": "2026-12-07",
+              "url": "https://www.ebay.co.uk/itm/128236759023"
+            },
+            {
+              "amount": 38,
+              "currency": "GBP",
+              "soldAt": "2026-12-06",
+              "url": "https://www.ebay.co.uk/itm/307316645496"
+            }
+          ],
+          "sourceUrl": "https://www.pricecharting.com/game/pokemon-30th-celebration/shining-celebi-106",
+          "evidence": "Photo label confirmed ACE 10, 2026 reprint. Two newer USD-converted sales and three UK tracker sales; one perfect-subgrade sale. Not the vintage Neo Destiny card."
+        }
+      ],
+      "checkedOn": "2026-12-21",
+      "seller": "dmachin1991",
+      "sellerUrl": "https://www.vinted.co.uk/member/243371796",
+      "offer": 58,
+      "postage": 2.49,
+      "status": "recheck",
+      "notes": "Ambitious discount on £110 asking; low probability. Prefer the two-card bundle rather than overpay for Celebi."
+    },
+    {
+      "id": "drampa-184-psa9",
+      "name": "Drampa 184/162",
+      "source": "Vinted",
+      "type": "Slab",
+      "items": [
+        {
+          "name": "Drampa 184/162 · Temporal Forces",
+          "grade": "PSA 9",
+          "language": "English",
+          "asking": 22.99,
+          "url": "https://www.vinted.co.uk/items/11290346362",
+          "sales": [
+            {
+              "amount": 50,
+              "currency": "USD",
+              "gbpRate": 0.7828,
+              "soldAt": "2026-12-08",
+              "url": "https://www.ebay.co.uk/itm/237230321638"
+            },
+            {
+              "amount": 45,
+              "currency": "USD",
+              "gbpRate": 0.7828,
+              "soldAt": "2026-12-08",
+              "url": "https://www.ebay.co.uk/itm/227621126285"
+            },
+            {
+              "amount": 44,
+              "currency": "USD",
+              "gbpRate": 0.7828,
+              "soldAt": "2026-11-30",
+              "url": "https://www.ebay.co.uk/itm/117483489911"
+            },
+            {
+              "amount": 32.4,
+              "currency": "USD",
+              "gbpRate": 0.7828,
+              "soldAt": "2026-11-20",
+              "url": "https://www.ebay.co.uk/itm/377654801475"
+            },
+            {
+              "amount": 41.99,
+              "currency": "USD",
+              "gbpRate": 0.7828,
+              "soldAt": "2026-11-16",
+              "url": "https://www.ebay.co.uk/itm/900072382004"
+            }
+          ],
+          "sourceUrl": "https://www.psacard.com/cert/160723493",
+          "evidence": "PSA reported eBay sales, USD converted at £0.7828 per $1. Best-offer amounts and shipping not independently verified."
+        }
+      ],
+      "checkedOn": "2026-12-21",
+      "seller": "brianx97",
+      "postage": null,
+      "status": "recheck",
+      "notes": "Earlier lead; availability and actual buyer fees must be checked."
+    },
+    {
+      "id": "arceus-swsh204-ace9",
+      "name": "Arceus V SWSH204",
+      "source": "Vinted",
+      "type": "Slab",
+      "items": [
+        {
+          "name": "Arceus V SWSH204 · Black Star Promo",
+          "grade": "ACE 9",
+          "language": "English",
+          "asking": 26.99,
+          "url": "https://www.vinted.co.uk/items/11290364616",
+          "sales": [
+            {
+              "amount": 25.04,
+              "currency": "GBP",
+              "soldAt": "2026-12-08",
+              "url": "https://www.ebay.co.uk/itm/336927675429"
+            },
+            {
+              "amount": 37.1,
+              "currency": "GBP",
+              "soldAt": "2026-12-08",
+              "url": "https://www.ebay.co.uk/itm/840028022524"
+            },
+            {
+              "amount": 40,
+              "currency": "GBP"
+            },
+            {
+              "amount": 38.66,
+              "currency": "GBP"
+            },
+            {
+              "amount": 42.3,
+              "currency": "GBP"
+            }
+          ],
+          "sourceUrl": "https://ace-grading-sales-tracker.com/sold/840028022524/arceus-v-204-ace-grade-9",
+          "evidence": "Five previously recorded UK eBay tracker prices; individual dates and links are incomplete."
+        }
+      ],
+      "checkedOn": "2026-12-21",
+      "seller": "brianx97",
+      "postage": null,
+      "offer": 23,
+      "status": "recheck",
+      "notes": "Earlier near-miss at asking price before delivery; check availability."
+    },
+    {
+      "id": "exeggutor-129-ace10",
+      "name": "Alolan Exeggutor 129/128",
+      "source": "Vinted",
+      "type": "Slab",
+      "items": [
+        {
+          "name": "Alolan Exeggutor 129/128 · 30th Celebration",
+          "grade": "ACE 10",
+          "language": "English",
+          "asking": 20,
+          "url": "https://www.vinted.co.uk/items/11240550212",
+          "sales": [
+            {
+              "amount": 16.54,
+              "currency": "GBP",
+              "soldAt": "2026-12-07",
+              "url": "https://www.ebay.co.uk/itm/820417981125"
+            },
+            {
+              "amount": 27.99,
+              "currency": "GBP",
+              "soldAt": "2026-12-07",
+              "url": "https://www.ebay.co.uk/itm/168900855773"
+            },
+            {
+              "amount": 23.82,
+              "currency": "GBP",
+              "soldAt": "2026-12-07"
+            },
+            {
+              "amount": 24.69,
+              "currency": "GBP",
+              "soldAt": "2026-12-05",
+              "url": "https://www.ebay.co.uk/itm/237214302529"
+            },
+            {
+              "amount": 16.5,
+              "currency": "GBP",
+              "soldAt": "2026-11-30"
+            }
+          ],
+          "sourceUrl": "https://ace-grading-sales-tracker.com/cards/907737/alolan-exeggutor-129",
+          "evidence": "Five newest matched UK sales listed by tracker; slab photo and original sold pages not independently checked."
+        }
+      ],
+      "checkedOn": "2026-12-21",
+      "seller": "dmachin1991",
+      "postage": 2.49,
+      "offer": 12,
+      "status": "recheck",
+      "notes": "Better considered with Morpeko; standalone shipping reduces margin."
+    },
+    {
+      "id": "morpeko-135-ace10",
+      "name": "Morpeko 135/128",
+      "source": "Vinted",
+      "type": "Slab",
+      "items": [
+        {
+          "name": "Morpeko 135/128 · 30th Celebration",
+          "grade": "ACE 10",
+          "language": "English",
+          "asking": 30,
+          "url": "https://www.vinted.co.uk/items/11240651837",
+          "sales": [
+            {
+              "amount": 29.99,
+              "currency": "GBP",
+              "soldAt": "2026-12-06",
+              "url": "https://www.ebay.co.uk/itm/820378188348"
+            },
+            {
+              "amount": 29.99,
+              "currency": "GBP",
+              "soldAt": "2026-12-05",
+              "url": "https://www.ebay.co.uk/itm/168900852797"
+            },
+            {
+              "amount": 25,
+              "currency": "GBP",
+              "soldAt": "2026-12-05",
+              "url": "https://www.ebay.co.uk/itm/900129870568"
+            },
+            {
+              "amount": 28,
+              "currency": "GBP",
+              "soldAt": "2026-12-05",
+              "url": "https://www.ebay.co.uk/itm/900143332448"
+            },
+            {
+              "amount": 29.99,
+              "currency": "GBP",
+              "soldAt": "2026-11-29",
+              "url": "https://www.ebay.co.uk/itm/287767151738"
+            }
+          ],
+          "sourceUrl": "https://ace-grading-sales-tracker.com/sold/820378188348/morpeko-135-ace-grade-10",
+          "evidence": "Five recorded matched UK ACE 10 sales, one advertised perfect subgrades. Tracker evidence; original items and shipping not independently checked."
+        }
+      ],
+      "checkedOn": "2026-12-21",
+      "seller": "dmachin1991",
+      "postage": 2.49,
+      "offer": 17,
+      "status": "recheck",
+      "notes": "Better considered as a bundle."
+    },
+    {
+      "id": "pikachu-futsal-psa9",
+      "name": "Pikachu on the Ball 001/005",
+      "source": "Vinted",
+      "type": "Slab",
+      "items": [
+        {
+          "name": "Pikachu on the Ball 001/005 · Futsal",
+          "grade": "PSA 9",
+          "language": "English",
+          "asking": 90,
+          "url": "https://www.vinted.co.uk/items/11285429809",
+          "sales": [
+            {
+              "amount": 127.71,
+              "currency": "USD",
+              "gbpRate": 0.7828,
+              "soldAt": "2026-12-17"
+            },
+            {
+              "amount": 164.76,
+              "currency": "USD",
+              "gbpRate": 0.7828,
+              "soldAt": "2026-12-17"
+            },
+            {
+              "amount": 86.85,
+              "currency": "USD",
+              "gbpRate": 0.7828,
+              "soldAt": "2026-12-16"
+            },
+            {
+              "amount": 76.63,
+              "currency": "USD",
+              "gbpRate": 0.7828,
+              "soldAt": "2026-12-16"
+            },
+            {
+              "amount": 80.46,
+              "currency": "USD",
+              "gbpRate": 0.7828,
+              "soldAt": "2026-12-16"
+            }
+          ],
+          "sourceUrl": "https://www.pricecharting.com/game/pokemon-promo/pikachu-on-the-ball-1?q=pikachu+on+the+ball+001",
+          "evidence": "Newer PriceCharting eBay records lowered the earlier guide. Five titled PSA 9 sales converted to GBP; originals and distinct item IDs not independently checked."
+        }
+      ],
+      "checkedOn": "2026-12-21",
+      "seller": "jackjack9595",
+      "postage": null,
+      "offer": 56,
+      "status": "recheck",
+      "notes": "Newer sale evidence reduced estimated value; asking price not a deal."
+    },
+    {
+      "id": "samurott-gg52-psa10",
+      "name": "Hisuian Samurott VSTAR GG52",
+      "source": "Vinted",
+      "type": "Slab",
+      "items": [
+        {
+          "name": "Hisuian Samurott VSTAR GG52/GG70 · Crown Zenith",
+          "grade": "PSA 10",
+          "language": "English",
+          "asking": 70,
+          "url": "https://www.vinted.co.uk/items/11285445967",
+          "sales": [
+            {
+              "amount": 99.99,
+              "currency": "USD",
+              "gbpRate": 0.7828
+            },
+            {
+              "amount": 101.99,
+              "currency": "USD",
+              "gbpRate": 0.7828
+            },
+            {
+              "amount": 58.83,
+              "currency": "USD",
+              "gbpRate": 0.7828
+            },
+            {
+              "amount": 88.62,
+              "currency": "USD",
+              "gbpRate": 0.7828
+            },
+            {
+              "amount": 84.05,
+              "currency": "USD",
+              "gbpRate": 0.7828
+            }
+          ],
+          "sourceUrl": "https://www.pricecharting.com/game/pokemon-crown-zenith/hisuian-samurott-vstar-gg52",
+          "evidence": "Earlier five PSA 10 tracker records converted to GBP. Exact dates/IDs were not retained; recheck latest sales."
+        }
+      ],
+      "checkedOn": "2026-12-21",
+      "seller": "jackjack9595",
+      "postage": null,
+      "offer": 44,
+      "status": "recheck",
+      "notes": "Potential bundle component, not a deal at asking."
+    },
+    {
+      "id": "celebi-106-ace10",
+      "name": "Shining Celebi 106/105",
+      "source": "Vinted",
+      "type": "Slab",
+      "items": [
+        {
+          "name": "Shining Celebi 106/105 · 30th Celebration Classic Collection",
+          "grade": "ACE 10",
+          "language": "English",
+          "asking": 60,
+          "url": "https://www.vinted.co.uk/items/11240685838",
+          "sales": [
+            {
+              "amount": 54.41,
+              "currency": "USD",
+              "gbpRate": 0.7828,
+              "soldAt": "2026-12-15"
+            },
+            {
+              "amount": 43.91,
+              "currency": "USD",
+              "gbpRate": 0.7828,
+              "soldAt": "2026-12-14"
+            },
+            {
+              "amount": 40.4,
+              "currency": "GBP",
+              "soldAt": "2026-12-07",
+              "url": "https://www.ebay.co.uk/itm/820417439121"
+            },
+            {
+              "amount": 39.9,
+              "currency": "GBP",
+              "soldAt": "2026-12-07",
+              "url": "https://www.ebay.co.uk/itm/128236759023"
+            },
+            {
+              "amount": 38,
+              "currency": "GBP",
+              "soldAt": "2026-12-06",
+              "url": "https://www.ebay.co.uk/itm/307316645496"
+            }
+          ],
+          "sourceUrl": "https://www.pricecharting.com/game/pokemon-30th-celebration/shining-celebi-106",
+          "evidence": "Photo label confirmed ACE 10, 2026 reprint. Two newer USD-converted sales and three UK tracker sales; one perfect-subgrade sale. Not the vintage Neo Destiny card."
+        }
+      ],
+      "checkedOn": "2026-12-21",
+      "seller": "dmachin1991",
+      "postage": 2.49,
+      "status": "pass",
+      "notes": "£60 asking is above estimated market value. Not recommended at asking."
+    },
+    {
+      "id": "nidoking-174-ace10",
+      "name": "Nidoking #174",
+      "source": "Vinted",
+      "type": "Slab",
+      "items": [
+        {
+          "name": "Nidoking #174 · ACE 10",
+          "grade": "ACE 10",
+          "asking": 42,
+          "url": "https://www.vinted.co.uk/items/11289497077",
+          "marketGuide": 46.26,
+          "evidence": "Earlier provisional guide; confirm exact set, language and five sold listings before any offer."
+        }
+      ],
+      "checkedOn": "2026-12-21",
+      "offer": 28,
+      "postage": null,
+      "status": "recheck"
+    },
+    {
+      "id": "haunter-027-ace10",
+      "name": "Haunter 027",
+      "source": "Vinted",
+      "type": "Slab",
+      "items": [
+        {
+          "name": "Haunter 027 · Black Star Promo",
+          "grade": "ACE 10",
+          "asking": 50,
+          "url": "https://www.vinted.co.uk/items/11288855037",
+          "marketGuide": 51.52,
+          "evidence": "Earlier provisional guide; verify exact promo variant and five sold prices before buying."
+        }
+      ],
+      "checkedOn": "2026-12-21",
+      "offer": 32,
+      "postage": null,
+      "status": "recheck"
+    },
+    {
+      "id": "pikachu-promo-051-ace10",
+      "name": "Pikachu 051/162",
+      "source": "Vinted",
+      "type": "Slab",
+      "items": [
+        {
+          "name": "Pikachu 051/162 · Pokémon Day 2026",
+          "grade": "ACE 10",
+          "asking": 28,
+          "marketGuide": 37.1,
+          "evidence": "Earlier near-miss guide; original listing link and five sales not retained. Search for the exact Cosmos Holo variant.",
+          "search": "Pikachu 051/162 Pokemon Day ACE 10"
+        }
+      ],
+      "checkedOn": "2026-12-21",
+      "offer": 20,
+      "postage": null,
+      "status": "recheck"
+    },
+    {
+      "id": "gengar-ex-34-raw",
+      "name": "Gengar EX 34/119",
+      "source": "Vinted",
+      "type": "Single",
+      "items": [
+        {
+          "name": "Gengar EX 34/119 · Phantom Forces",
+          "grade": "Raw",
+          "asking": 10,
+          "marketGuide": 17.99,
+          "evidence": "Earlier raw card lead, not independently verified; original listing link missing; exact condition and comparable sales must be checked.",
+          "search": "Gengar EX 34/119"
+        }
+      ],
+      "checkedOn": "2026-12-21",
+      "postage": null,
+      "status": "recheck"
+    },
+    {
+      "id": "zapdos-133-raw",
+      "name": "Zapdos 133/128",
+      "source": "Vinted",
+      "type": "Single",
+      "items": [
+        {
+          "name": "Zapdos 133/128 · 30th Celebration",
+          "grade": "Raw",
+          "asking": 2,
+          "marketGuide": 4.04,
+          "evidence": "Earlier raw card lead, original listing unavailable; check condition, shipping and five sold sales.",
+          "search": "Zapdos 133/128"
+        }
+      ],
+      "checkedOn": "2026-12-21",
+      "postage": null,
+      "status": "recheck"
+    }
+  ]
+}

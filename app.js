@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id),E=window.DealEngine,fmt=n=>Number.isFinite(n)?new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(n):'—', pct=n=>Number.isFinite(n)?n.toFixed(1)+'%':'—';
-const tiers={mega:'⚡ MEGA DEAL',good:'✓ GOOD DEAL',unverified:'UNVERIFIED',above:'ABOVE TARGET'}, rank={mega:0,good:1,unverified:2,above:3};
+const tiers={mega:'⚡ MEGA DEAL',good:'✓ GOOD DEAL',near:'NEAR MISS',unverified:'UNVERIFIED',above:'ABOVE TARGET'}, rank={mega:0,good:1,near:2,unverified:3,above:4};
 const read=(key,def)=>{try{return JSON.parse(localStorage.getItem(key))??def}catch{return def}};
 let saved=read('pdh-v2-saved',null),feed=[],filter='All',decisionFilter='all',current=null,demo=false,connected=false,server=localStorage.getItem('pdh-v2-server')||'',token=sessionStorage.getItem('pdh-v2-token')||'';
 if(!Array.isArray(saved)){saved=read('pdh-saved',[]).map((d,i)=>({id:'legacy-'+i,name:d.name||'Previous listing',source:'Vinted',type:d.type?.includes('slab')?'Slab':d.type?.includes('Sealed')?'Sealed':d.type?.includes('Bundle')?'Collection':'Single',grade:d.type,asking:d.asking,postage:d.postage,fees:d.fees,url:d.url,notes:d.notes,comps:[],origin:'legacy',decision:'watch',result:{total:d.total,tier:'unverified',reason:'Imported from 1.0; the five sold listings need checking.'}}));persist()}
@@ -15,6 +15,7 @@ function sorted(ds){return ds.slice().sort((a,b)=>(rank[a.result.tier]-rank[b.re
 function storeDeal(d,decision='watch'){if(d.origin==='demo')return;const i=saved.findIndex(s=>s.id===d.id);const copy={...d,decision};if(i>=0)saved[i]=copy;else saved.unshift(copy);persist();renderSaved();renderFeed()}
 function stat(label,value){const node=el('div','stat');node.append(el('small','',label),el('b','',value));return node}
 function card(d,where){
+  if(d.origin==='research')return researchCard(d,where);
   const r=d.result,c=el('article','deal-card'),head=el('div','deal-top'),text=el('div');
   text.append(el('h3','',d.name||'Untitled Pokémon listing'),el('p','',[d.source,d.type,d.grade].filter(Boolean).join(' · ')));
   const tag=el('span','tag '+r.tier,d.origin==='demo'?'EXAMPLE · '+tiers[r.tier]:tiers[r.tier]||'UNVERIFIED');head.append(text,tag);c.append(head);
@@ -58,4 +59,78 @@ $('enable-push').onclick=async()=>{try{if(!('Notification'in window)||!('PushMan
 $('test-alert').onclick=async()=>{try{if(!server||!token)throw Error('Connect and enable push alerts first.');const reg=await worker(),sub=await reg.pushManager.getSubscription();if(!sub)throw Error('Enable push alerts first.');await api('test-push','POST',{endpoint:sub.endpoint});pushMsg('Server accepted test push. Check your notification centre.')}catch(e){pushMsg(e.message)}};
 $('disable-push').onclick=async()=>{try{const reg=await worker(),sub=await reg.pushManager.getSubscription();if(sub){if(server&&token)await api('unsubscribe','POST',{endpoint:sub.endpoint});await sub.unsubscribe()}pushMsg('Push alerts disabled.')}catch(e){pushMsg(e.message)}};
 if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(e=>pushMsg('Offline app unavailable: '+e.message));
+
+/* Chat research is independent of the authorised live scanner. */
+const RE=window.ResearchEngine;
+let researchRows=[],researchDoc=null,researchKind='All',researchExpanded=false;
+const researchStatus=$('research-status');
+function researchCard(d,where){
+  const r=RE.evaluate(d)||d.result,c=el('article','deal-card research-card');
+  const top=el('div','deal-top'),title=el('div'),label=el('span','tag '+r.tier);
+  title.append(el('h3','',d.name),el('p','',[d.source,d.type,d.seller,d.grade].filter(Boolean).join(' · ')));
+  const tierText={mega:'MEGA',good:'GOOD',near:'NEAR MISS',above:'ABOVE TARGET',unverified:'UNVERIFIED'};
+  label.textContent=d.status==='pass'?'PASS':r.offer!==null?'OFFER · '+tierText[r.tier]:tierText[r.tier]+' · EST.';
+  top.append(title,label);c.append(top);
+  c.append(el('p','research-notice',d.status==='pass'?'Not recommended at asking price.':d.status==='recheck'?'Earlier research — recheck before offering.':'Negotiation opportunity — offer not accepted.'));
+  const stats=el('div','stats'),plus=r.postage===null?' + del.':'';
+  stats.append(stat('Original asking',fmt(r.asking)),stat(r.allFive?'Est. 5-sale value':'Provisional value',fmt(r.market)),
+    stat(r.offer===null?'Est. cost incl. fees':'Suggested item offer',r.offer===null?fmt(r.total)+plus:fmt(r.offer)),
+    stat('Max all-in (75%)',fmt(r.maxGood)));
+  c.append(stats);
+  const summary=el('p','research-cost', (r.offer===null?'Estimated cost':'Estimated at offer')+': '+fmt(r.total)+plus+' · '+(r.postage===null?'≥':'')+pct(r.percentage)+' of market');
+  c.append(summary);
+  if(r.offer!==null)c.append(el('p','', 'At original asking: '+fmt(r.askTotal)+plus+' · '+(r.postage===null?'≥':'')+pct(r.askPercentage)+' of market.'));
+  if(Number.isFinite(r.gross))c.append(el('p','', 'Potential gross margin '+(r.postage===null?'up to ':'')+fmt(r.gross)+' before resale costs.'));
+  const meter=el('div','meter'),bar=el('i');bar.style.width=Math.min(100,Math.max(0,r.percentage))+'%';bar.style.background=r.tier==='mega'?'#ffad5d':r.tier==='good'?'#72e2bc':r.tier==='near'?'#f6ce65':'#9fb2c6';meter.setAttribute('aria-label','Estimated cost is '+pct(r.percentage)+' of market');meter.append(bar);c.append(meter);
+  if(d.notes)c.append(el('p','',d.notes));
+  const items=el('div','research-items');
+  d.items.forEach(item=>{
+    const row=el('div','research-item'),name=el('strong','',item.name+' · '+(item.grade||'Grade unverified')),m=RE.itemMarket(item);
+    row.append(name,el('p','',fmt(item.asking)+' asking · '+fmt(m.pence/100)+' estimated value'+(item.language?' · '+item.language:'')));
+    const actions=el('div','actions'),open=link('Open listing ↗',item.url,'small-btn');
+    if(open)actions.append(open);else if(item.search)actions.append(link('Search Vinted ↗','https://www.vinted.co.uk/catalog?search_text='+encodeURIComponent(item.search),'small-btn'));
+    const sold=link('eBay sold search ↗','https://www.ebay.co.uk/sch/i.html?_nkw='+encodeURIComponent(item.name+' '+(item.grade||''))+'&LH_Sold=1&LH_Complete=1&_sop=13','small-btn');
+    if(sold)actions.append(sold);row.append(actions);
+    const evidence=el('details'),sum=el('summary','',Array.isArray(item.sales)&&item.sales.length?'Sold-price evidence ('+item.sales.length+')':'Evidence needs checking');evidence.append(sum);
+    if(Array.isArray(item.sales)&&item.sales.length){const ol=el('ol');item.sales.forEach(s=>{
+      const gbp=RE.salePence(s),li=el('li','',(s.currency==='USD'?'~':'')+fmt(gbp===null?NaN:gbp/100)+(s.currency==='USD'?' (US$'+s.amount.toFixed(2)+')':'')+(s.soldAt?' · '+new Date(s.soldAt+'T12:00:00Z').toLocaleDateString('en-GB'):'')+' ');
+      const a=link('eBay item ↗',s.url);if(a)li.append(a);ol.append(li);
+    });evidence.append(ol)}
+    if(item.evidence)evidence.append(el('p','',item.evidence));
+    const source=link('Research source ↗',item.sourceUrl);if(source)evidence.append(source);
+    row.append(evidence);items.append(row);
+  });
+  c.append(items);
+  c.append(el('p','research-foot','Research checked '+(d.checkedOn||'unknown date')+'. Buyer fee estimated at 5% + £0.70; delivery and sale prices may vary. Verify actual checkout, card and sold evidence; not a live alert.'));
+  const actions=el('div','actions'),sellerLink=link('Seller wardrobe ↗',d.sellerUrl,'small-btn');if(sellerLink)actions.append(sellerLink);
+  if(where==='saved'){
+    c.append(el('p','','Decision: '+({watch:'Watching',buy:'Buy',pass:'Pass'}[d.decision]||'Watching')));
+    actions.append(btn('Buy',()=>{storeDeal(d,'buy');renderResearch()}),btn('Pass',()=>{storeDeal(d,'pass');renderResearch()}),btn('Watch',()=>{storeDeal(d,'watch');renderResearch()}),btn('Remove',()=>{saved=saved.filter(s=>s.id!==d.id);persist();renderSaved();renderResearch()}));
+  }else{
+    const isSaved=saved.some(s=>s.id===d.id);
+    actions.append(btn(isSaved?'Saved ✓':'Save deal',()=>{if(!isSaved)storeDeal(d);renderResearch()},isSaved?'small-btn':'primary'));
+  }
+  c.append(actions);return c;
+}
+function renderResearch(){
+  const root=$('research-list');if(!root)return;root.replaceChildren();
+  const order={candidate:0,recheck:1,pass:2};
+  const rows=researchRows.filter(d=>researchKind==='All'||researchKind==='Bundles'&&d.type==='Bundle'||researchKind==='Slabs'&&d.type==='Slab'||researchKind==='Near misses'&&d.result.askTier==='near'||researchKind==='Recheck'&&d.status==='recheck').sort((a,b)=>(order[a.status]??3)-(order[b.status]??3)||Number(b.type==='Bundle')-Number(a.type==='Bundle')||Number(b.grade.includes('ACE 10'))-Number(a.grade.includes('ACE 10'))||a.result.percentage-b.result.percentage);
+  if(!rows.length){root.append(empty('No matching research deals','Refresh to load the latest public research.'));return}
+  const visible=researchExpanded?rows:rows.slice(0,5);visible.forEach(d=>root.append(researchCard(d,'research')));
+  if(rows.length>5)root.append(btn(researchExpanded?'Show fewer':'Show all '+rows.length+' research entries',()=>{researchExpanded=!researchExpanded;renderResearch()},'secondary'));
+}
+function acceptResearch(doc){researchRows=RE.normalize(doc);researchDoc=doc;researchStatus.textContent=researchRows.length+' research entries · updated '+(doc.updatedOn||'unknown date')+' · independent of live scanner';renderResearch()}
+async function refreshResearch(){
+  $('research-refresh').disabled=true;
+  try{const response=await fetch('./research-feed.json',{cache:'no-store'});if(!response.ok)throw Error('Feed unavailable');const doc=await response.json();acceptResearch(doc);try{localStorage.setItem('pdh-research-v1',JSON.stringify(doc))}catch{}}
+  catch{if(researchDoc)researchStatus.textContent='Offline or update unavailable · showing cached research dated '+(researchDoc.updatedOn||'unknown');else researchStatus.textContent='Research feed unavailable · try Refresh.'}
+  finally{$('research-refresh').disabled=false}
+}
+$('research-filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('research-filters').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));researchKind=b.dataset.kind;researchExpanded=false;renderResearch()});
+$('research-refresh').onclick=refreshResearch;
+const cached=read('pdh-research-v1',null);if(cached){try{acceptResearch(cached)}catch{}}else renderResearch();
+refreshResearch();document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshResearch()});
+setInterval(()=>{if(!document.hidden)refreshResearch()},60000);
+
 refreshLinks();renderFeed();renderSaved();if(server&&token)refresh();setInterval(()=>{if(!document.hidden&&server&&token)refresh()},60000);

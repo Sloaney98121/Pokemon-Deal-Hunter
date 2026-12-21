@@ -3,15 +3,21 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101d2a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Poké Hunter">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="styles.css">
-<title>Pokémon Deal Hunter 2.0</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="styles.css?v=2.1.0">
+<title>Pokémon Deal Hunter 2.1</title>
 </head>
 <body>
-<header class="top"><div class="brand"><img src="icon-192.png" alt="" width="42" height="42"><div><h1>Poké Hunter <span>2.0</span></h1><p>Pokémon Deal Hunter · UK</p></div></div><button class="icon-btn" id="settings-shortcut" aria-label="Settings">⚙</button></header>
+<header class="top"><div class="brand"><img src="icon-192.png" alt="" width="42" height="42"><div><h1>Poké Hunter <span>2.1</span></h1><p>Pokémon Deal Hunter · UK</p></div></div><button class="icon-btn" id="settings-shortcut" aria-label="Settings">⚙</button></header>
 <main>
   <section id="hunt" class="page">
     <div class="hero"><div class="hero-copy"><div class="eyebrow"><span class="dot"></span> YOUR BUYING RULES</div><h2>Find the deal.<br>Make the call.</h2><p>Sealed, singles, slabs and collections. ACE 10 first.</p></div><div class="hero-art" aria-hidden="true"><div class="slab"><span>ACE 10</span><i>✦</i><b>HUNT</b></div><div class="scan-ring"></div></div></div>
     <div class="tiers"><div class="tier mega"><small>⚡ MEGA DEAL</small><b>≤ 50%</b><span>Priority alert</span></div><div class="tier good"><small>✓ GOOD DEAL</small><b>≤ 75%</b><span>Standard alert</span></div></div>
+    <section class="research-section" aria-labelledby="research-heading">
+      <div class="section-head"><div><h2 id="research-heading">Research deals &amp; bundles</h2><p>Public finds from deal-hunting chats · not a live scan</p></div><button class="small-btn" id="research-refresh">Refresh</button></div>
+      <p class="research-status" id="research-status" role="status">Loading research feed…</p>
+      <div class="chips" id="research-filters" aria-label="Filter research deals"><button data-kind="All" class="active">All</button><button data-kind="Bundles">Bundles</button><button data-kind="Slabs">Slabs</button><button data-kind="Near misses">Near misses</button><button data-kind="Recheck">Recheck</button></div>
+      <div id="research-list" class="deal-list"></div>
+    </section>
     <div class="statusbar"><div><span class="dot" id="connection-dot"></span><b id="connection-label">Manual mode</b><p id="connection-detail">Live data feed not connected</p></div><button class="small-btn" id="connect-shortcut">Connect</button></div>
     <div class="section-head"><div><h2>Deal feed</h2><p>Ranked by alert level, then ACE 10</p></div><button class="small-btn" id="refresh">Refresh</button></div>
     <div class="chips" id="filters" aria-label="Filter deals"><button data-filter="All" class="active">All</button><button data-filter="Slab">Slabs</button><button data-filter="Sealed">Sealed</button><button data-filter="Single">Singles</button><button data-filter="Collection">Collections</button></div>
@@ -49,5 +55,5 @@
   </section>
 </main>
 <nav class="bottom" aria-label="Main navigation"><button data-tab="hunt" class="active"><span>◉</span>Hunt</button><button data-tab="check"><span>＋</span>Check</button><button data-tab="saved"><span>☆</span>Saved</button><button data-tab="settings"><span>⚙</span>Settings</button></nav>
-<script src="engine.js"></script><script src="app.js"></script>
+<script src="engine.js"></script><script src="research.js?v=2.1.0"></script><script src="app.js?v=2.1.0"></script>
 </body></html>
