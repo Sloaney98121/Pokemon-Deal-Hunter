@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827"><meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Poké Hunter">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css"><title>Pokémon Deal Hunter</title>
+</head>
+<body>
+<header><div class="mark">⚡</div><div><h1>Pokémon Deal Hunter</h1><p>Vinted UK · Your card-flipping companion</p></div><span class="pill">70% RULE</span></header>
+<main>
+  <section class="hero"><div><small>YOUR BUYING TARGET</small><strong>≤ 70%</strong><p>Only flag listings priced at 70% or less of estimated market value.</p></div><div class="orb">🃏</div></section>
+  <nav><button class="tab active" data-tab="scanner">Deal checker</button><button class="tab" data-tab="saved">Saved deals <span id="saved-count">0</span></button></nav>
+  <section id="scanner" class="panel">
+    <h2>Check a Pokémon deal</h2><p class="muted">Paste a listing URL and enter your own price estimate. Live Vinted scanning isn't connected in this starter build.</p>
+    <label>Listing URL <input id="url" type="url" placeholder="https://www.vinted.co.uk/items/..."></label>
+    <div class="two">
+      <label>Card / product name<input id="name" placeholder="ACE 10 Dark Tyranitar"></label>
+      <label>Type<select id="type"><option>ACE slab</option><option>Other graded slab</option><option>Raw single</option><option>Bundle / collection</option><option>Sealed product</option></select></label>
+    </div>
+    <div class="two">
+      <label>Asking price (£)<input id="asking" type="number" min="0" step=".01" value="25"></label>
+      <label>Market value (£)<input id="market" type="number" min="0" step=".01" value="40"></label>
+    </div>
+    <div class="two">
+      <label>Postage (£)<input id="postage" type="number" min="0" step=".01" value="3"></label>
+      <label>Other fees (£)<input id="fees" type="number" min="0" step=".01" value="2"></label>
+    </div>
+    <label>Condition / notes<textarea id="notes" rows="2" placeholder="Grade, subgrades, scratches, whitening, authenticity checks…"></textarea></label>
+    <button class="primary" id="analyse">Analyse deal</button>
+    <div id="result" class="result hidden" aria-live="polite"></div>
+    <button class="secondary hidden" id="save">Save this deal</button>
+  </section>
+  <section id="saved" class="panel hidden"><h2>Saved deals</h2><div id="saved-list" class="empty">No saved deals yet. Analyse a listing and save it here.</div></section>
+  <section class="notice"><strong>What this version does</strong><p>Calculates the 70% target, total cost and estimated gross margin, and stores saved deals on this device.</p><p><strong>What it doesn't do yet:</strong> automatically search Vinted, verify sold prices, or send push notifications. Those require a compliant listing-data source and a hosted alert service.</p></section>
+</main>
+<footer>Made for Pokémon collectors · Verify sold prices, condition and authenticity before buying.</footer>
+<script src="app.js"></script>
+</body></html>
