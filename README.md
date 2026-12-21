@@ -1,0 +1,70 @@
+# Pokémon Deal Hunter 2.0
+Personal UK iPhone web app. It does not purchase, negotiate, or contact sellers.
+
+## Upgrade your existing GitHub Pages app
+1. Make a backup of the current project.
+2. Extract this ZIP. Upload and replace the eight **web app files** at the root of the same existing GitHub Pages repository: index.html, styles.css, app.js, engine.js, sw.js, manifest.webmanifest, icon-192.png, icon-512.png. No new repository is necessary.
+3. Wait for GitHub Pages to deploy. Open your existing HTTPS link in Safari. Refresh and reopen the Home Screen app. If the old version is still loaded, close the app and reopen it online.
+4. Existing version 1 saved deals on the same origin migrate locally as **unverified**; they need five distinct sold comparables.
+5. Open Check → Try example to see a simulated £50 mega deal and £100 market value. The example is not a live listing and cannot be saved.
+
+## What works without a server
+- All Pokémon categories: single cards, slabs (ACE 10 priority within each alert tier), sealed products and collections/bundles.
+- Direct marketplace searches: UK Vinted, Facebook Marketplace, eBay completed/sold.
+- Enter actual all-in cost (price plus postage and buyer fees) and the latest five distinct comparable eBay sales in GBP, with item links, and attest that they match. Calculation is local; the app cannot independently fetch or verify those pages.
+- Average of the five sales; ≤50% is mega, >50% and ≤75% is good, >75% is above target. Fewer than five valid/attested distinct sales is unverified.
+- Gross margin excludes seller fees, delivery to the next buyer, tax, etc. Use market value including comparable shipping consistently.
+- Save, remove and mark deals Buy, Pass or Watching. A Buy mark is only a personal decision, never a transaction.
+
+## Automatic hunting — server setup required
+This ZIP includes a configurable scheduled scanner and Web Push server. GitHub Pages is a static host, so it cannot run the backend itself. The live data providers are **not connected** and no marketplace credentials are included. The eBay Marketplace Insights API is restricted to existing authorised users; do not substitute active listings for actual sold prices. Use permitted sources: an authorised provider or an owned, consent-based feed. Do not bypass login, platform restrictions or anti-bot controls. No scraping functionality is included.
+
+Technical steps for a developer:
+1. Host the whole project on a private Node.js 20.6+ service with HTTPS and a persistent disk. Alternatively host the eight web files in GitHub Pages and the backend on a separate HTTPS Node service.
+2. In backend/, run `npm install`, then `npm run generate-keys` to create a VAPID key pair. Copy .env.example to .env (never upload secrets to GitHub). Set HUNTER_TOKEN to a unique random secret (at least 24 characters), the VAPID keys and your contact email. Set DATA_FILE to a path on the persistent disk. For a separated front end, set ALLOWED_ORIGIN to the exact Pages origin (e.g. https://YOURNAME.github.io, without a path).
+3. Connect authorised feeds by setting LISTING_FEED_URL and SOLD_FEED_URL, with optional separate bearer tokens. Both must return normalised JSON arrays as below; provider-specific adapters are not included.
+4. Start: `node --env-file=.env server.js`. SCAN_INTERVAL_MS defaults to 300000 (5 minutes, minimum 60 seconds). Set a schedule consistent with the provider's rate limits. The scanner performs the first scan on startup, then at the interval. It stores current eligible/unverified deals and deduplicates notifications, sending another alert if a good deal improves to mega.
+5. In the iPhone app, Settings → Connect scanner (enter the HTTPS base URL and private HUNTER_TOKEN). The access token is stored for the browser session only. Enable Push alerts from the Home Screen app and send the test notification. Push delivery requires a device permission, working HTTPS, VAPID keys and Apple/browser push service; iOS can override sound/priority with Focus or notification settings. The mega notification uses a high transport urgency and distinct title; it does not bypass iOS settings.
+6. Confirm live test delivery before relying on the scanner. Disable push alerts before disconnecting.
+
+### Listing feed contract (illustrative, NOT real listings)
+```json
+[
+  {
+    "id": "provider-unique-id",
+    "name": "Exact product title",
+    "source": "Vinted",
+    "url": "https://www.vinted.co.uk/items/123",
+    "type": "Slab",
+    "grade": "ACE 10",
+    "matchKey": "set|card-number|variant|language|ACE|10",
+    "currency": "GBP",
+    "asking": 42,
+    "postage": 3,
+    "fees": 5,
+    "costsKnown": true,
+    "active": true
+  }
+]
+```
+Source must be Vinted or Facebook Marketplace, ID unique per source. type: Slab, Sealed, Single, Collection. For Facebook use a real HTTPS facebook.com/marketplace/ item URL. matchKey is a provider-normalised exact identity including product contents, edition/variant, language, condition, grading company and grade (as applicable); don't use a generic product name. Price, postage and fees are GBP decimal amounts. Do not mark costsKnown true unless these costs are actually known; uncertain costs are excluded from live alerts.
+
+### Sold feed contract (illustrative, NOT real sold listings)
+```json
+[
+  {
+    "matchKey": "set|card-number|variant|language|ACE|10",
+    "source": "eBay",
+    "url": "https://www.ebay.co.uk/itm/123456789000",
+    "currency": "GBP",
+    "price": 100,
+    "sold": true,
+    "exactPrice": true,
+    "soldAt": "2026-12-19T12:00:00Z"
+  }
+]
+```
+Use verified completed transactions, actual sold amount including comparable shipping, and exact matchKey. Do not mark undisclosed best-offer prices exact. Scanner sorts valid sales by most recent first, deduplicates eBay item IDs and uses first five. Without enough distinct matches it flags the listing unverified; no qualifying notification. Feed provider must supply up-to-date records and ensure the identities and active statuses are correct; this app cannot independently validate them.
+
+## Tests
+`node --test tests/engine.test.js tests/server.test.js` runs valuation/threshold checks and the HTTP pipeline with a synthetic authorised-data fixture. Browser test is in tests/browser.test.js (requires a working Playwright Chromium installation and static server on port 8765). No real push credentials or real marketplace feed are supplied, so end-to-end live notifications and device-specific behaviour must be tested after deployment.

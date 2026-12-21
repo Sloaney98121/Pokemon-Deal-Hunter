@@ -1,41 +1,53 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101827"><meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Poké Hunter">
-  <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
-  <link rel="stylesheet" href="styles.css"><title>Pokémon Deal Hunter</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101d2a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Poké Hunter">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="styles.css">
+<title>Pokémon Deal Hunter 2.0</title>
 </head>
 <body>
-<header><div class="mark">⚡</div><div><h1>Pokémon Deal Hunter</h1><p>Vinted UK · Your card-flipping companion</p></div><span class="pill">70% RULE</span></header>
+<header class="top"><div class="brand"><img src="icon-192.png" alt="" width="42" height="42"><div><h1>Poké Hunter <span>2.0</span></h1><p>Pokémon Deal Hunter · UK</p></div></div><button class="icon-btn" id="settings-shortcut" aria-label="Settings">⚙</button></header>
 <main>
-  <section class="hero"><div><small>YOUR BUYING TARGET</small><strong>≤ 70%</strong><p>Only flag listings priced at 70% or less of estimated market value.</p></div><div class="orb">🃏</div></section>
-  <nav><button class="tab active" data-tab="scanner">Deal checker</button><button class="tab" data-tab="saved">Saved deals <span id="saved-count">0</span></button></nav>
-  <section id="scanner" class="panel">
-    <h2>Check a Pokémon deal</h2><p class="muted">Paste a listing URL and enter your own price estimate. Live Vinted scanning isn't connected in this starter build.</p>
-    <label>Listing URL <input id="url" type="url" placeholder="https://www.vinted.co.uk/items/..."></label>
-    <div class="two">
-      <label>Card / product name<input id="name" placeholder="ACE 10 Dark Tyranitar"></label>
-      <label>Type<select id="type"><option>ACE slab</option><option>Other graded slab</option><option>Raw single</option><option>Bundle / collection</option><option>Sealed product</option></select></label>
-    </div>
-    <div class="two">
-      <label>Asking price (£)<input id="asking" type="number" min="0" step=".01" value="25"></label>
-      <label>Market value (£)<input id="market" type="number" min="0" step=".01" value="40"></label>
-    </div>
-    <div class="two">
-      <label>Postage (£)<input id="postage" type="number" min="0" step=".01" value="3"></label>
-      <label>Other fees (£)<input id="fees" type="number" min="0" step=".01" value="2"></label>
-    </div>
-    <label>Condition / notes<textarea id="notes" rows="2" placeholder="Grade, subgrades, scratches, whitening, authenticity checks…"></textarea></label>
-    <button class="primary" id="analyse">Analyse deal</button>
-    <div id="result" class="result hidden" aria-live="polite"></div>
-    <button class="secondary hidden" id="save">Save this deal</button>
+  <section id="hunt" class="page">
+    <div class="hero"><div class="hero-copy"><div class="eyebrow"><span class="dot"></span> YOUR BUYING RULES</div><h2>Find the deal.<br>Make the call.</h2><p>Sealed, singles, slabs and collections. ACE 10 first.</p></div><div class="hero-art" aria-hidden="true"><div class="slab"><span>ACE 10</span><i>✦</i><b>HUNT</b></div><div class="scan-ring"></div></div></div>
+    <div class="tiers"><div class="tier mega"><small>⚡ MEGA DEAL</small><b>≤ 50%</b><span>Priority alert</span></div><div class="tier good"><small>✓ GOOD DEAL</small><b>≤ 75%</b><span>Standard alert</span></div></div>
+    <div class="statusbar"><div><span class="dot" id="connection-dot"></span><b id="connection-label">Manual mode</b><p id="connection-detail">Live data feed not connected</p></div><button class="small-btn" id="connect-shortcut">Connect</button></div>
+    <div class="section-head"><div><h2>Deal feed</h2><p>Ranked by alert level, then ACE 10</p></div><button class="small-btn" id="refresh">Refresh</button></div>
+    <div class="chips" id="filters" aria-label="Filter deals"><button data-filter="All" class="active">All</button><button data-filter="Slab">Slabs</button><button data-filter="Sealed">Sealed</button><button data-filter="Single">Singles</button><button data-filter="Collection">Collections</button></div>
+    <div id="feed" class="deal-list"></div>
+    <section class="panel search-panel"><h3>Search marketplaces</h3><label for="search">Card, set or product</label><div class="search-row"><input id="search" value="Pokémon" placeholder="e.g. ACE 10 Charizard"><button class="primary compact" id="open-check">Check a deal</button></div><div class="market-links"><a id="vinted-search" target="_blank" rel="noopener">Vinted ↗</a><a id="facebook-search" target="_blank" rel="noopener">Facebook ↗</a><a id="ebay-search" target="_blank" rel="noopener">eBay sold ↗</a></div></section>
   </section>
-  <section id="saved" class="panel hidden"><h2>Saved deals</h2><div id="saved-list" class="empty">No saved deals yet. Analyse a listing and save it here.</div></section>
-  <section class="notice"><strong>What this version does</strong><p>Calculates the 70% target, total cost and estimated gross margin, and stores saved deals on this device.</p><p><strong>What it doesn't do yet:</strong> automatically search Vinted, verify sold prices, or send push notifications. Those require a compliant listing-data source and a hosted alert service.</p></section>
+  <section id="check" class="page hidden">
+    <div class="section-head"><div><h2>Check a deal</h2><p>All-in cost versus the latest 5 comparable sales.</p></div><button id="demo" class="small-btn">Try example</button></div>
+    <div id="demo-banner" class="banner hidden">Example only — not a real listing or verified market data.</div>
+    <form id="deal-form" class="panel">
+      <label>Product name<input id="name" required placeholder="e.g. Dark Tyranitar 30th Celebration"></label>
+      <div class="two"><label>Category<select id="type"><option>Slab</option><option>Sealed</option><option>Single</option><option>Collection</option></select></label><label>Marketplace<select id="source"><option>Vinted</option><option>Facebook Marketplace</option></select></label></div>
+      <label>Grade / condition / exact edition<input id="grade" placeholder="e.g. ACE 10 · English · card number"></label>
+      <label>Listing URL<input id="url" type="url" placeholder="https://…"></label>
+      <h3>Purchase cost</h3>
+      <div class="three"><label>Price (£)<input id="asking" type="number" required min="0" step="0.01" placeholder="0.00"></label><label>Postage (£)<input id="postage" type="number" required min="0" step="0.01" value="0"></label><label>Fees (£)<input id="fees" type="number" required min="0" step="0.01" value="0"></label></div>
+      <div class="section-head inner"><div><h3>Last 5 eBay sold listings</h3><p>GBP sale price including any comparable shipping; newest first.</p></div><a id="comp-search" target="_blank" rel="noopener">Find sold ↗</a></div>
+      <div id="comp-inputs"></div>
+      <label class="verify"><input id="confirmed" type="checkbox"><span>I checked that these are the five latest distinct completed sales for the exact same product, condition, grade, language and variant, using actual sold prices rather than asking prices.</span></label>
+      <label>Notes<textarea id="notes" rows="2" placeholder="Condition, seal, authenticity, seller checks…"></textarea></label>
+      <button type="submit" class="primary">Analyse deal</button>
+    </form>
+    <div id="result" class="hidden" aria-live="polite"></div>
+  </section>
+  <section id="saved" class="page hidden">
+    <div class="section-head"><div><h2>Saved deals</h2><p>Your shortlist and buy / pass decisions.</p></div><span id="saved-count" class="count">0</span></div>
+    <div class="chips" id="saved-filters"><button data-decision="all" class="active">All</button><button data-decision="watch">Watching</button><button data-decision="buy">Buy</button><button data-decision="pass">Pass</button></div>
+    <div id="saved-list" class="deal-list"></div>
+  </section>
+  <section id="settings" class="page hidden">
+    <div class="section-head"><div><h2>Settings</h2><p>Manage live hunting and alerts.</p></div></div>
+    <section class="panel"><h3>Live scanner connection</h3><p>The app needs an authorised feed server for Vinted, Facebook Marketplace and eBay sold prices. Without that connection, you can still check listings manually.</p><label>Scanner server URL<input id="server" type="url" placeholder="https://your-scanner.example.com"></label><label>Access token<input id="token" type="password" autocomplete="off" placeholder="Your private scanner token"></label><button class="primary" id="connect">Connect scanner</button><button class="secondary" id="disconnect">Disconnect</button><p id="settings-status" role="status"></p></section>
+    <section class="panel"><h3>Notifications</h3><p><strong class="mega-text">⚡ Mega deal:</strong> 50% or less of market value · distinct priority message.</p><p><strong class="good-text">✓ Good deal:</strong> 75% or less · standard message.</p><p>On iPhone, open the hosted app in Safari and add it to your Home Screen. Enable alerts from the installed app. A connected push server is needed for alerts when the app is closed.</p><button class="primary" id="enable-push">Enable push alerts</button><button class="secondary" id="test-alert">Send a test notification</button><button class="secondary" id="disable-push">Disable push alerts</button><p id="push-status" role="status"></p></section>
+    <section class="panel"><h3>Buying rules</h3><p>Only five distinct, matched eBay sold prices qualify. Postage and buyer protection fees count toward the buying threshold. Never auto-buy.</p><p>Potential profit excludes resale, tax and other selling costs. Check authenticity before buying.</p></section>
+  </section>
 </main>
-<footer>Made for Pokémon collectors · Verify sold prices, condition and authenticity before buying.</footer>
-<script src="app.js"></script>
+<nav class="bottom" aria-label="Main navigation"><button data-tab="hunt" class="active"><span>◉</span>Hunt</button><button data-tab="check"><span>＋</span>Check</button><button data-tab="saved"><span>☆</span>Saved</button><button data-tab="settings"><span>⚙</span>Settings</button></nav>
+<script src="engine.js"></script><script src="app.js"></script>
 </body></html>

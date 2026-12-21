@@ -1,0 +1,1 @@
+{"name":"poke-hunter-scanner","version":"2.0.0","private":true,"description":"Authorised feed and Web Push service","scripts":{"start":"node server.js","test":"node --test ../tests/engine.test.js","generate-keys":"web-push generate-vapid-keys --json"},"engines":{"node":">=20"},"dependencies":{"web-push":"^3.6.7"}}
