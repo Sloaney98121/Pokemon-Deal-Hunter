@@ -28,9 +28,9 @@ function card(d,where){
   if(d.origin==='demo'){c.append(el('p','','Example only. Not a live listing.'));return c}
   const a=el('div','actions'),listing=link('Open listing ↗',d.url,'small-btn');if(listing)a.append(listing);
   if(where==='saved'){
-    c.append(el('p','','Decision: '+({watch:'Watching',buy:'Buy',pass:'Pass'}[d.decision]||'Watching')));
-    a.append(btn('Buy',()=>storeDeal(d,'buy')),btn('Pass',()=>storeDeal(d,'pass')),btn('Watch',()=>storeDeal(d,'watch')),btn('Remove',()=>{saved=saved.filter(s=>s.id!==d.id);persist();renderSaved();renderFeed()}));
-  }else{const isSaved=saved.some(s=>s.id===d.id);a.append(btn(isSaved?'Saved ✓':'Save deal',()=>storeDeal(d),isSaved?'small-btn':'primary'));if(where==='manual')a.append(btn('Buy',()=>storeDeal(d,'buy')),btn('Pass',()=>storeDeal(d,'pass')))}
+    c.append(el('p','','Decision: '+({watch:'Watching',offered:'Offered',bought:'Bought',buy:'Planning to buy',pass:'Passed'}[d.decision]||'Watching')));
+    a.append(btn('Offered',()=>storeDeal(d,'offered')),btn('Bought',()=>storeDeal(d,'bought')),btn('Pass',()=>storeDeal(d,'pass')),btn('Watch',()=>storeDeal(d,'watch')),btn('Remove',()=>{saved=saved.filter(s=>s.id!==d.id);persist();renderSaved();renderFeed()}));
+  }else{const isSaved=saved.some(s=>s.id===d.id);a.append(btn(isSaved?'Saved ✓':'Save deal',()=>{if(!isSaved)storeDeal(d)},isSaved?'small-btn':'primary'));a.append(btn('Offered',()=>storeDeal(d,'offered')),btn('Bought',()=>storeDeal(d,'bought')),btn('Pass',()=>storeDeal(d,'pass')))}
   if(a.childElementCount)c.append(a);if(Number.isFinite(r.gross))c.append(el('p','','*Before selling fees, tax and resale costs.'));return c;
 }
 function empty(title,description,action){const div=el('div','empty');div.append(el('strong','',title),el('p','',description));if(action)div.append(btn('Check a listing',()=>tab('check'),'primary'));return div}
@@ -106,11 +106,11 @@ function researchCard(d,where){
   c.append(el('p','research-foot',r.verified?'Checked snapshot, not a live price. Public listing and sold evidence were attested by the researcher; recheck actual checkout and authenticity.':'Research checked '+(d.checkedOn||'unknown date')+'. Buyer fee estimated at 5% + £0.70; delivery and sale prices may vary. Verify actual checkout, card and sold evidence; not a live alert.'));
   const actions=el('div','actions'),sellerLink=link('Seller wardrobe ↗',d.sellerUrl,'small-btn');if(sellerLink)actions.append(sellerLink);
   if(where==='saved'){
-    c.append(el('p','','Decision: '+({watch:'Watching',buy:'Buy',pass:'Pass'}[d.decision]||'Watching')));
-    actions.append(btn('Buy',()=>{storeDeal(d,'buy');renderResearch()}),btn('Pass',()=>{storeDeal(d,'pass');renderResearch()}),btn('Watch',()=>{storeDeal(d,'watch');renderResearch()}),btn('Remove',()=>{saved=saved.filter(s=>s.id!==d.id);persist();renderSaved();renderResearch()}));
+    c.append(el('p','','Decision: '+({watch:'Watching',offered:'Offered',bought:'Bought',buy:'Planning to buy',pass:'Passed'}[d.decision]||'Watching')));
+    actions.append(btn('Offered',()=>{storeDeal(d,'offered');renderResearch()}),btn('Bought',()=>{storeDeal(d,'bought');renderResearch()}),btn('Pass',()=>{storeDeal(d,'pass');renderResearch()}),btn('Watch',()=>{storeDeal(d,'watch');renderResearch()}),btn('Remove',()=>{saved=saved.filter(s=>s.id!==d.id);persist();renderSaved();renderResearch()}));
   }else{
     const isSaved=saved.some(s=>s.id===d.id);
-    actions.append(btn(isSaved?'Saved ✓':'Save deal',()=>{if(!isSaved)storeDeal(d);renderResearch()},isSaved?'small-btn':'primary'));
+    actions.append(btn(isSaved?'Saved ✓':'Save deal',()=>{if(!isSaved)storeDeal(d);renderResearch()},isSaved?'small-btn':'primary'),btn('Offered',()=>{storeDeal(d,'offered');renderResearch()}),btn('Bought',()=>{storeDeal(d,'bought');renderResearch()}));
   }
   c.append(actions);return c;
 }
