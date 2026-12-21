@@ -12,7 +12,8 @@ function tab(id){document.querySelectorAll('.page').forEach(e=>e.classList.toggl
 document.querySelectorAll('.bottom button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 $('settings-shortcut').onclick=$('connect-shortcut').onclick=()=>tab('settings');
 function sorted(ds){return ds.slice().sort((a,b)=>(rank[a.result.tier]-rank[b.result.tier])||Number(b.grade==='ACE 10')-Number(a.grade==='ACE 10')||(a.result.percentage??Infinity)-(b.result.percentage??Infinity))}
-function storeDeal(d,decision='watch'){if(d.origin==='demo')return;const i=saved.findIndex(s=>s.id===d.id);const copy={...d,decision};if(i>=0)saved[i]=copy;else saved.unshift(copy);persist();renderSaved();renderFeed()}
+function storeDeal(d,decision='watch'){if(d.origin==='demo')return;const i=saved.findIndex(s=>s.id===d.id);const previous=i>=0?saved[i]:{};const tracking={...previous.tracking};if(decision==='offered'||decision==='bought'){const key=decision==='offered'?'offer':'paid';const raw=prompt(decision==='offered'?'Your item or bundle offer (£, excluding delivery and fees)':'Actual total paid (£, including delivery and fees)',tracking[key]??'');if(raw===null)return;const value=Number(raw.trim());if(!raw.trim()||!Number.isFinite(value)||value<=0||Math.abs(value*100-Math.round(value*100))>0.000001){alert('Enter a valid positive amount in pounds, with up to two decimal places.');return}tracking[key]=Math.round(value*100)/100;tracking[key+'Date']=new Date().toISOString()}const copy={...d,decision,tracking};if(i>=0)saved[i]=copy;else saved.unshift(copy);persist();renderSaved();renderFeed()}
+function showTracking(c,d){const t=(saved.find(x=>x.id===d.id)||d).tracking;if(!t)return;for(const [key,label] of [['offer','Your offer (items only)'],['paid','Actual paid (all-in)']])if(Number.isFinite(t[key]))c.append(el('p','',label+': '+fmt(t[key])+(t[key+'Date']?' · '+new Date(t[key+'Date']).toLocaleDateString('en-GB'):'')));}
 function stat(label,value){const node=el('div','stat');node.append(el('small','',label),el('b','',value));return node}
 function card(d,where){
   if(d.origin==='research')return researchCard(d,where);
@@ -27,6 +28,7 @@ function card(d,where){
   if(d.notes)c.append(el('p','',d.notes));if(d.origin==='legacy')c.append(el('p','','Legacy saved deal · needs revaluation'));
   if(d.origin==='demo'){c.append(el('p','','Example only. Not a live listing.'));return c}
   const a=el('div','actions'),listing=link('Open listing ↗',d.url,'small-btn');if(listing)a.append(listing);
+  showTracking(c,d);
   if(where==='saved'){
     c.append(el('p','','Decision: '+({watch:'Watching',offered:'Offered',bought:'Bought',buy:'Planning to buy',pass:'Passed'}[d.decision]||'Watching')));
     a.append(btn('Offered',()=>storeDeal(d,'offered')),btn('Bought',()=>storeDeal(d,'bought')),btn('Pass',()=>storeDeal(d,'pass')),btn('Watch',()=>storeDeal(d,'watch')),btn('Remove',()=>{saved=saved.filter(s=>s.id!==d.id);persist();renderSaved();renderFeed()}));
@@ -105,6 +107,7 @@ function researchCard(d,where){
   c.append(items);
   c.append(el('p','research-foot',r.verified?'Checked snapshot, not a live price. Public listing and sold evidence were attested by the researcher; recheck actual checkout and authenticity.':'Research checked '+(d.checkedOn||'unknown date')+'. Buyer fee estimated at 5% + £0.70; delivery and sale prices may vary. Verify actual checkout, card and sold evidence; not a live alert.'));
   const actions=el('div','actions'),sellerLink=link('Seller wardrobe ↗',d.sellerUrl,'small-btn');if(sellerLink)actions.append(sellerLink);
+  showTracking(c,d);
   if(where==='saved'){
     c.append(el('p','','Decision: '+({watch:'Watching',offered:'Offered',bought:'Bought',buy:'Planning to buy',pass:'Passed'}[d.decision]||'Watching')));
     actions.append(btn('Offered',()=>{storeDeal(d,'offered');renderResearch()}),btn('Bought',()=>{storeDeal(d,'bought');renderResearch()}),btn('Pass',()=>{storeDeal(d,'pass');renderResearch()}),btn('Watch',()=>{storeDeal(d,'watch');renderResearch()}),btn('Remove',()=>{saved=saved.filter(s=>s.id!==d.id);persist();renderSaved();renderResearch()}));
@@ -121,7 +124,7 @@ function renderResearch(){
   const visible=researchExpanded?rows:rows.slice(0,5);visible.forEach(d=>root.append(researchCard(d,'research')));
   if(rows.length>5)root.append(btn(researchExpanded?'Show fewer':'Show all '+rows.length+' research entries',()=>{researchExpanded=!researchExpanded;renderResearch()},'secondary'));
 }
-function acceptResearch(doc){researchRows=RE.normalize(doc);researchDoc=doc;let changed=false;saved=saved.map(s=>{const next=researchRows.find(d=>d.id===s.id);if(!next)return s;const updated={...next,decision:s.decision};if(JSON.stringify(updated)!==JSON.stringify(s))changed=true;return updated});if(changed){persist();renderSaved()}researchStatus.textContent=researchRows.filter(d=>d.result.verified).length+' checked · '+researchRows.length+' total · updated '+(doc.updatedOn||'unknown date')+' · independent of live scanner';renderResearch()}
+function acceptResearch(doc){researchRows=RE.normalize(doc);researchDoc=doc;let changed=false;saved=saved.map(s=>{const next=researchRows.find(d=>d.id===s.id);if(!next)return s;const updated={...next,decision:s.decision,tracking:s.tracking};if(JSON.stringify(updated)!==JSON.stringify(s))changed=true;return updated});if(changed){persist();renderSaved()}researchStatus.textContent=researchRows.filter(d=>d.result.verified).length+' checked · '+researchRows.length+' total · updated '+(doc.updatedOn||'unknown date')+' · independent of live scanner';renderResearch()}
 async function refreshResearch(){
   $('research-refresh').disabled=true;
   try{const response=await fetch('./research-feed.json',{cache:'no-store'});if(!response.ok)throw Error('Feed unavailable');const doc=await response.json();acceptResearch(doc);try{localStorage.setItem('pdh-research-v1',JSON.stringify(doc))}catch{}}
